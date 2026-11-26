@@ -1,0 +1,31 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# The archives are static: what they link privately must be found again by their consumers.
+find_dependency(Threads)
+if(NOT TARGET CyTransport::CyTransport)
+    find_dependency(CyTransport 0.1 CONFIG)
+endif()
+if(@CYPSEND_PACKAGE_BLAKE3@)
+    find_dependency(BLAKE3 CONFIG)
+endif()
+if(@CYPSEND_PACKAGE_ZSTD@)
+    find_dependency(zstd CONFIG)
+endif()
+
+# CyPSend::Core, CyPSend::CyPSend and whichever of CyPSend::Blake3, CyPSend::Zstd and
+# CyPSend::LanDiscovery this package was built with. Request a module with COMPONENTS to make it
+# mandatory.
+include("${CMAKE_CURRENT_LIST_DIR}/CyPSendTargets.cmake")
+
+foreach(_cypsend_component IN ITEMS Core CyPSend Blake3 Zstd LanDiscovery)
+    if(TARGET CyPSend::${_cypsend_component})
+        set(CyPSend_${_cypsend_component}_FOUND TRUE)
+    else()
+        set(CyPSend_${_cypsend_component}_FOUND FALSE)
+    endif()
+endforeach()
+unset(_cypsend_component)
+
+check_required_components(CyPSend)

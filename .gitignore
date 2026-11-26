@@ -1,0 +1,36 @@
+# Build products
+/build/
+/build-*/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.cache/
+
+# Local assistant settings and environment
+/.claude/
+/.codex/
+.env
+.env.*
+!.env.example
+
+# Documentation toolchain and private working notes
+/.CyDocBuild/node_modules/
+/.CyDocBuild/.npm-cache/
+/.CyDocBuild/internal/
+
+# Transfer leftovers created by tests and examples
+*.cypsend.part
+*.cypsend.state
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

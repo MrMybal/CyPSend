@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Bundled third-party sources are kept byte for byte: third_party/manifest.json records their
+# SHA-256, which must keep matching the upstream files.
+third_party/** -text
