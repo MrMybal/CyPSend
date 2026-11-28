@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "id": "configuration",
+      "locale": "en",
+      "anchors": [
+        "defaults",
+        "discovery",
+        "policy"
+      ]
+    },
+    {
+      "id": "installation",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "build",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "consume",
+        "requirements"
+      ]
+    },
+    {
+      "id": "licenses",
+      "locale": "en",
+      "anchors": [
+        "components",
+        "license",
+        "manual"
+      ]
+    },
+    {
+      "id": "overview",
+      "locale": "en",
+      "anchors": [
+        "limits",
+        "purpose",
+        "start"
+      ]
+    },
+    {
+      "id": "recovery",
+      "locale": "en",
+      "anchors": [
+        "confirmation",
+        "errors",
+        "partials",
+        "safety"
+      ]
+    },
+    {
+      "id": "reference",
+      "locale": "en",
+      "anchors": [
+        "extensions",
+        "manager",
+        "protocol",
+        "sessions"
+      ]
+    },
+    {
+      "id": "transfers",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L10",
+        "L11",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "code-2-L1",
+        "code-2-L2",
+        "lifetime",
+        "progress",
+        "receive",
+        "send"
+      ]
+    },
+    {
+      "id": "configuration",
+      "locale": "fr",
+      "anchors": [
+        "defaults",
+        "discovery",
+        "policy"
+      ]
+    },
+    {
+      "id": "installation",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "build",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "consume",
+        "requirements"
+      ]
+    },
+    {
+      "id": "licenses",
+      "locale": "fr",
+      "anchors": [
+        "components",
+        "license",
+        "manual"
+      ]
+    },
+    {
+      "id": "overview",
+      "locale": "fr",
+      "anchors": [
+        "limits",
+        "purpose",
+        "start"
+      ]
+    },
+    {
+      "id": "recovery",
+      "locale": "fr",
+      "anchors": [
+        "confirmation",
+        "errors",
+        "partials",
+        "safety"
+      ]
+    },
+    {
+      "id": "reference",
+      "locale": "fr",
+      "anchors": [
+        "extensions",
+        "manager",
+        "protocol",
+        "sessions"
+      ]
+    },
+    {
+      "id": "transfers",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L10",
+        "L11",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "code-2-L1",
+        "code-2-L2",
+        "lifetime",
+        "progress",
+        "receive",
+        "send"
+      ]
+    }
+  ]
+}

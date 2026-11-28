@@ -2,10 +2,12 @@
 id: reference
 title: API publique et protocole
 description: Retrouver les points d’entrée, contrats d’extension et messages du transfert.
-section: CyPSend
-parent: overview
-order: 50
-sourceRevision: 1
+section: Référence
+order: 70
+previous: configuration#defaults
+next: licenses#license
+kind: api
+sourceRevision: 2
 ---
 
 ## Gestionnaire de transferts {#manager}
@@ -54,5 +56,9 @@ Le protocole `cypsend/1.0` utilise un flux de contrôle et plusieurs flux de don
 4. Le récepteur retourne `ResumeBitfield` pour indiquer le contenu vérifié déjà présent.
 5. Les flux de données portent `Hello` et `Block` ; `BlockNack` demande de renvoyer un bloc invalide.
 6. Le récepteur envoie `Complete` lorsque les fichiers sont finalisés.
+
+```diagram
+{"type":"sequence","title":"Transfert réussi : de l’offre à la confirmation finale","description":"Ce parcours montre une offre acceptée ; un refus termine la négociation avant tout envoi de contenu. Le consentement précède le manifeste et les blocs de données. Le récepteur n’envoie Complete qu’après finalisation de tous les fichiers. L’émetteur attend ce message pour annoncer le succès ; une coupure peut empêcher sa réception.","actors":[{"id":"sender","label":"Émetteur / CyPSend"},{"id":"receiver","label":"Récepteur / CyPSend"}],"messages":[{"from":"sender","to":"receiver","label":"Hello + Offer"},{"from":"receiver","to":"sender","label":"OfferReply : accord","reply":true},{"from":"sender","to":"receiver","label":"ManifestPart"},{"from":"receiver","to":"sender","label":"ResumeBitfield","reply":true},{"from":"sender","to":"receiver","label":"Block : contenu manquant"},{"from":"receiver","to":"sender","label":"Complete : fichiers finalisés","reply":true}]}
+```
 
 `Pause`, `Resume`, `RateLimit` et `Abort` circulent sur le flux de contrôle. Une version majeure incompatible est refusée. `CompletionUnconfirmed` est un résultat local ; le code de déconnexion existant reste utilisé sur le réseau. La fiabilité du transport ne garantit pas l’arrivée de la confirmation finale après une coupure de connexion.

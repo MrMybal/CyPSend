@@ -47,6 +47,8 @@ CyPSend has no user interface. The transfer engine is written against `cytranspo
 
 Clone or download the source distribution. Open `Documentation/Documentation.html` locally for the complete English/French manual; keep its `DocData/` directory alongside it. The manual needs no server or Node.js to read.
 
+Start with [your first local transfer](Documentation/Documentation.html#/en/quickstart/goal), then [integrate sending and receiving](Documentation/Documentation.html#/en/transfers/receive). Each tutorial step explains the expected result and what to check if it fails. For an existing problem, use the [symptom-based troubleshooting guide](Documentation/Documentation.html#/en/troubleshooting/choose).
+
 CyPSend requires CMake 3.24+, a C++20 compiler and CyTransport 0.1. With both installed in the same prefix, add this to your application's `CMakeLists.txt`:
 
 ```cmake
@@ -170,12 +172,13 @@ CyPSend uses the [MIT license](LICENSE). Every dependency is under a permissive 
 | [BLAKE3](https://github.com/BLAKE3-team/BLAKE3) 1.8.7 | [CC0-1.0 OR Apache-2.0](third_party/licenses/blake3.txt) | Private block and file hashing of `CyPSend::Blake3`; used under CC0-1.0. |
 | [zstd](https://github.com/facebook/zstd) 1.5.7 | [BSD-3-Clause](third_party/licenses/zstd.txt) | Private block compression of `CyPSend::Zstd`; the BSD alternative of the dual license. |
 | [mdns](https://github.com/mjansson/mdns) 1.4.3 | [Unlicense](third_party/licenses/mdns.txt) | Private mDNS/DNS-SD packet handling of `CyPSend::LanDiscovery`. |
-| [CyDoc](https://github.com/MrMybal/CyDoc) 0.1.0 | [MIT](Documentation/DocData/assets/notices/CyDoc-MIT.txt) | Offline documentation reader; separate from the C++ transfer runtime. |
+| [CyDoc](https://github.com/MrMybal/CyDoc) 0.2.0 | [MIT](Documentation/DocData/assets/notices/CyDoc-MIT.txt) | Offline documentation reader; separate from the C++ transfer runtime. |
 | [marked](https://github.com/markedjs/marked), [PrismJS](https://github.com/PrismJS/prism), [esbuild](https://github.com/evanw/esbuild) | [MIT](Documentation/DocData/assets/notices/marked-MIT.txt), [MIT](Documentation/DocData/assets/notices/PrismJS-MIT.txt), [MIT](Documentation/DocData/assets/notices/esbuild-MIT.txt) | Documentation generation only; exact versions are pinned in the documentation toolchain lockfile. |
 
 ## References and links
 
 - [Offline manual](Documentation/Documentation.html#/en/overview) — open the downloaded reader locally
+- [First-transfer tutorial](Documentation/Documentation.html#/en/quickstart/goal) and [troubleshooting](Documentation/Documentation.html#/en/troubleshooting/choose)
 - [Version notes](VERSION.md) and [issue tracker](https://github.com/MrMybal/CyPSend/issues)
 - [Source repository](https://github.com/MrMybal/CyPSend)
 - [Public headers](include/CyPSend) — every class and method is documented in place

@@ -2,9 +2,12 @@
 id: overview
 title: CyPSend
 description: Transférer fichiers et dossiers sur une session CyTransport fournie par l’application.
-section: CyPSend
+section: Bien démarrer
 order: 0
-sourceRevision: 1
+previous: ""
+next: installation#build
+kind: guide
+sourceRevision: 2
 ---
 
 ## Ce que fournit CyPSend {#purpose}
@@ -15,12 +18,24 @@ Le namespace public est `cypsend`. Le moteur utilise `cytransport::IPeerSession`
 
 ## Commencer l’intégration {#start}
 
-1. [Compiler et lier la bibliothèque](doc:installation#build).
-2. [Créer un gestionnaire et traiter les offres](doc:transfers#receive).
-3. [Envoyer du contenu et suivre la progression](doc:transfers#send).
-4. [Gérer les interruptions et la confirmation incertaine](doc:recovery#confirmation).
+Choisissez le parcours correspondant à votre objectif :
+
+- **Essayer un transfert local complet :** [compilez la bibliothèque](doc:installation#build), puis suivez le [tutoriel du premier transfert](doc:quickstart#goal).
+- **L’intégrer à une application :** [traitez les offres entrantes](doc:transfers#receive), puis [envoyez et suivez la progression](doc:transfers#send).
+- **Reprendre ou diagnostiquer un problème :** consultez [les règles de fin et de reprise](doc:recovery#confirmation), ou partez de [votre symptôme](doc:troubleshooting#choose).
+- **Retrouver un réglage ou une interface :** utilisez la [configuration](doc:configuration#defaults) ou l’[API publique](doc:reference#manager).
 
 Le [guide de configuration](doc:configuration#defaults) présente les limites de flux, le débit, la compression et les règles de destination. La [référence publique](doc:reference#manager) explique les principales interfaces.
+
+## Comprendre les couches {#layers}
+
+CyPSend décide quand les fichiers sont vérifiés et terminés. CyTransport signale les événements de flux et de connexion ; un backend implémente le vrai réseau. Une confirmation finale peut se perdre alors que le récepteur a déjà finalisé ses fichiers.
+
+```diagram
+{"type":"flow","title":"De l’application au réseau","description":"L’application demande un transfert à CyPSend. CyPSend utilise le contrat de flux CyTransport. Un backend distinct implémente ce contrat sur le réseau choisi. Les décisions de fin des fichiers et de reprise restent dans CyPSend.","nodes":[{"id":"application","label":"Application : consentement et interface","x":20,"y":10,"width":300},{"id":"cypsend","label":"CyPSend : fichiers, intégrité et reprise","x":20,"y":140,"width":300},{"id":"cytransport","label":"CyTransport : sessions et flux","x":20,"y":270,"width":300},{"id":"backend","label":"Backend : réseau et authentification","x":20,"y":400,"width":300}],"edges":[{"from":"application","to":"cypsend","label":"Propose le contenu"},{"from":"cypsend","to":"cytransport","label":"Utilise IStream"},{"from":"cytransport","to":"backend","label":"Implémenté par"}]}
+```
+
+Le module mDNS optionnel fournit des indications de découverte, indépendamment du backend de transfert. Il n’établit pas la session de transport et ne prouve pas l’identité annoncée par un pair.
 
 ## Statut de développement et périmètre {#limits}
 

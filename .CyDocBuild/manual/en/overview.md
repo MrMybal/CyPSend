@@ -2,9 +2,12 @@
 id: overview
 title: CyPSend
 description: Transfer files and folders over an application-owned CyTransport session.
-section: CyPSend
+section: Get started
 order: 0
-revision: 1
+previous: ""
+next: installation#build
+kind: guide
+revision: 2
 ---
 
 ## What CyPSend provides {#purpose}
@@ -15,12 +18,24 @@ The public namespace is `cypsend`. The transfer engine uses `cytransport::IPeerS
 
 ## Start integrating {#start}
 
-1. [Build and link the library](doc:installation#build).
-2. [Create a manager and handle offers](doc:transfers#receive).
-3. [Send content and observe progress](doc:transfers#send).
-4. [Handle interruptions and uncertain completion](doc:recovery#confirmation).
+Choose the path that matches your goal:
+
+- **Try a complete local transfer:** [build the library](doc:installation#build), then follow the [first-transfer tutorial](doc:quickstart#goal).
+- **Integrate it into an application:** [handle incoming offers](doc:transfers#receive), then [send and observe progress](doc:transfers#send).
+- **Recover or diagnose a problem:** read [completion and resume rules](doc:recovery#confirmation), or start from [your symptom](doc:troubleshooting#choose).
+- **Look up a setting or interface:** use [configuration](doc:configuration#defaults) or the [public API](doc:reference#manager).
 
 Use the [configuration guide](doc:configuration#defaults) to choose stream limits, bandwidth, compression and destination policies. The [public API reference](doc:reference#manager) explains the main interfaces.
+
+## Understand the layers {#layers}
+
+CyPSend decides when files are verified and complete. CyTransport reports stream and connection events; a backend implements the actual networking. A final confirmation can be lost even after the receiver has finalized its files.
+
+```diagram
+{"type":"flow","title":"From application to network","description":"The application asks CyPSend to transfer files. CyPSend uses the CyTransport stream contract. A separate backend implements that contract over the selected network. File completion and resume decisions remain in CyPSend.","nodes":[{"id":"application","label":"Application: consent and interface","x":20,"y":10,"width":300},{"id":"cypsend","label":"CyPSend: files, integrity and resume","x":20,"y":140,"width":300},{"id":"cytransport","label":"CyTransport: sessions and streams","x":20,"y":270,"width":300},{"id":"backend","label":"Backend: network and authentication","x":20,"y":400,"width":300}],"edges":[{"from":"application","to":"cypsend","label":"Offers content"},{"from":"cypsend","to":"cytransport","label":"Uses IStream"},{"from":"cytransport","to":"backend","label":"Implemented by"}]}
+```
+
+The optional mDNS module supplies discovery hints, independently of the file-transfer backend. It does not establish the transport session or prove the advertised peer's identity.
 
 ## Development status and boundaries {#limits}
 

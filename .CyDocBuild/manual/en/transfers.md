@@ -2,13 +2,17 @@
 id: transfers
 title: Send and receive
 description: Accept offers, send content, display progress and shut down safely.
-section: CyPSend
-parent: overview
-order: 20
-revision: 1
+section: Workflows
+order: 30
+previous: quickstart#next
+next: recovery#confirmation
+kind: guide
+revision: 2
 ---
 
 ## Prepare reception {#receive}
+
+This guide assumes that the library is linked and your transport backend is available. For a complete runnable example first, use the [local transfer tutorial](doc:quickstart#goal).
 
 Create a manager from a configuration. `makeDefaultTransferConfig()` installs the BLAKE3 factory when its module is linked, and the Zstandard compressor when available. Core alone requires your own `hasherFactory`.
 
@@ -28,6 +32,8 @@ manager.setOnIncomingOffer([](const cypsend::TransferOffer& offer,
 
 Call `manager.attach(backend)` with your application's `ITransportBackend` and check its returned `cytransport::Status`. This registers `cypsend/1.0`. Configure the backend to listen using its own API. The snippet assumes automatic acceptance; an interactive application should show the offer, retain the session, then call `accept(destination)` or `reject(reason)` after the user decides. Without an offer handler, incoming offers are declined.
 
+**Expected result:** the handler receives the offer and accepting it moves the session out of negotiation. If no offer appears, follow [the receiver checks](doc:troubleshooting#offer).
+
 `localName` is a display label, not an authenticated identity. Treat the transport-authenticated `senderFingerprint` as the peer identity, and apply your application's trust policy before acceptance.
 
 ## Send a file or folder {#send}
@@ -40,6 +46,8 @@ sending->setMaxBandwidthBytesPerSec(8 * 1024 * 1024);
 ```
 
 A folder retains its name at the destination. For several sources, populate `SendRequest::paths` and optionally `SendRequest::name`; source base names must be distinct. `send()` always returns a session handle, including requests that fail immediately. Read its state and error rather than checking for null.
+
+**Expected result:** after acceptance, verified blocks progress toward a final state. `Completed` on the sender means the receiver confirmed its finalized files; [a missing final confirmation](doc:recovery#confirmation) is a distinct outcome.
 
 ## Progress and controls {#progress}
 

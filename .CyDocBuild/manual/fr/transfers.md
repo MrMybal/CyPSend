@@ -2,13 +2,17 @@
 id: transfers
 title: Envoyer et recevoir
 description: Accepter les offres, envoyer du contenu, afficher la progression et arrêter proprement.
-section: CyPSend
-parent: overview
-order: 20
-sourceRevision: 1
+section: Guides pratiques
+order: 30
+previous: quickstart#next
+next: recovery#confirmation
+kind: guide
+sourceRevision: 2
 ---
 
 ## Préparer la réception {#receive}
+
+Ce guide suppose que la bibliothèque est liée et que votre backend de transport est disponible. Pour commencer par un exemple complet exécutable, utilisez le [tutoriel de transfert local](doc:quickstart#goal).
 
 Créez un gestionnaire depuis une configuration. `makeDefaultTransferConfig()` installe la fabrique BLAKE3 lorsque son module est lié, ainsi que le compresseur Zstandard s’il est disponible. Avec le cœur seul, fournissez votre propre `hasherFactory`.
 
@@ -28,6 +32,8 @@ manager.setOnIncomingOffer([](const cypsend::TransferOffer& offer,
 
 Appelez `manager.attach(backend)` avec le `ITransportBackend` de votre application et vérifiez le `cytransport::Status` retourné. Cela enregistre `cypsend/1.0`. Configurez l’écoute du backend par sa propre API. L’extrait accepte automatiquement ; une application interactive devrait présenter l’offre, conserver la session, puis appeler `accept(destination)` ou `reject(reason)` après la décision de l’utilisateur. Sans gestionnaire d’offre, les offres entrantes sont refusées.
 
+**Résultat attendu :** le gestionnaire reçoit l’offre et son acceptation fait quitter la négociation à la session. Si aucune offre n’apparaît, suivez [les vérifications du récepteur](doc:troubleshooting#offer).
+
 `localName` est un libellé d’affichage, pas une identité authentifiée. Utilisez `senderFingerprint`, authentifié par le transport, comme identité du pair et appliquez la politique de confiance de votre application avant d’accepter.
 
 ## Envoyer un fichier ou dossier {#send}
@@ -40,6 +46,8 @@ sending->setMaxBandwidthBytesPerSec(8 * 1024 * 1024);
 ```
 
 Un dossier conserve son nom à destination. Pour plusieurs sources, remplissez `SendRequest::paths` et éventuellement `SendRequest::name` ; leurs noms de base doivent être distincts. `send()` retourne toujours une session, y compris pour une demande qui échoue immédiatement. Consultez son état et son erreur plutôt que tester si le pointeur est nul.
+
+**Résultat attendu :** après acceptation, les blocs vérifiés progressent jusqu’à un état final. `Completed` côté émetteur signifie que le récepteur a confirmé la finalisation ; [une confirmation finale manquante](doc:recovery#confirmation) constitue un résultat distinct.
 
 ## Progression et contrôles {#progress}
 

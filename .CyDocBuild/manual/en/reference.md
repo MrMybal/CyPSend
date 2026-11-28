@@ -2,10 +2,12 @@
 id: reference
 title: Public API and protocol
 description: Find the public entry points, extension contracts and transfer message sequence.
-section: CyPSend
-parent: overview
-order: 50
-revision: 1
+section: Reference
+order: 70
+previous: configuration#defaults
+next: licenses#license
+kind: api
+revision: 2
 ---
 
 ## Transfer manager {#manager}
@@ -54,5 +56,9 @@ Protocol ID `cypsend/1.0` uses one control stream and multiple background data s
 4. The receiver returns `ResumeBitfield` identifying verified content it already holds.
 5. Data streams carry `Hello` and `Block`; `BlockNack` requests a failed block again.
 6. The receiver sends `Complete` once files are finalized.
+
+```diagram
+{"type":"sequence","title":"Successful transfer: offer to final confirmation","description":"This path shows an accepted offer; declining ends negotiation before any content is sent. Consent precedes the manifest and data blocks. The receiver sends Complete only after finalizing all files. The sender needs that message before reporting success; a broken connection can prevent its delivery.","actors":[{"id":"sender","label":"Sender / CyPSend"},{"id":"receiver","label":"Receiver / CyPSend"}],"messages":[{"from":"sender","to":"receiver","label":"Hello + Offer"},{"from":"receiver","to":"sender","label":"OfferReply: accept","reply":true},{"from":"sender","to":"receiver","label":"ManifestPart"},{"from":"receiver","to":"sender","label":"ResumeBitfield","reply":true},{"from":"sender","to":"receiver","label":"Block: missing content"},{"from":"receiver","to":"sender","label":"Complete: files finalized","reply":true}]}
+```
 
 `Pause`, `Resume`, `RateLimit` and `Abort` travel on the control stream. A major protocol mismatch is refused. `CompletionUnconfirmed` is a local result; the existing disconnection code remains on the wire. Transport reliability cannot guarantee that a final confirmation arrives after a connection failure.

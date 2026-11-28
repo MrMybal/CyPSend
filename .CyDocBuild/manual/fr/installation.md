@@ -2,10 +2,13 @@
 id: installation
 title: Compiler et intégrer
 description: Compiler CyPSend depuis les sources et consommer ses cibles CMake installées.
-section: CyPSend
+section: Bien démarrer
 parent: overview
 order: 10
-sourceRevision: 1
+previous: overview#start
+next: quickstart#goal
+kind: guide
+sourceRevision: 2
 ---
 
 ## Prérequis {#requirements}
@@ -27,6 +30,10 @@ cmake --install build/release --config Release --prefix build/install
 Le chemin de dépendance par défaut est le dossier voisin `CyTransport`. Remplacez-le par `-DCYPSEND_CYTRANSPORT_SOURCE_DIR=/path/to/CyTransport` si votre organisation diffère. Si ces sources sont absentes, CMake utilise `find_package(CyTransport 0.1 CONFIG REQUIRED)` ; fournissez le préfixe d’installation par `CMAKE_PREFIX_PATH`.
 
 Le preset `dev` active tous les modules, exemples et tests, avec les avertissements traités comme des erreurs. Les bibliothèques sont statiques. L’installation comprend les en-têtes publics, paquets CMake, notices et ce manuel complet lorsqu’il est présent dans la distribution source.
+
+**Résultat attendu :** la configuration identifie les sources CyTransport fournies ou le paquet installé ; l’installation crée `include/`, les bibliothèques, les fichiers CMake et `share/doc/CyPSend/Documentation.html` sous le préfixe choisi. Avec Visual Studio sous Windows, conservez `--config Release` ; sous Linux, un générateur à configuration unique utilise `CMAKE_BUILD_TYPE` défini à la configuration.
+
+Pour voir la bibliothèque déplacer de vrais fichiers avant d’intégrer votre backend, suivez le [tutoriel de transfert local](doc:quickstart#goal). Si la configuration échoue, utilisez [le diagnostic des dépendances](doc:troubleshooting#build).
 
 ## Consommer le paquet installé {#consume}
 

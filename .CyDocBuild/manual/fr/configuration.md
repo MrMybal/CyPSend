@@ -2,10 +2,12 @@
 id: configuration
 title: Configuration et modules
 description: Choisir les réglages d’intégrité, de reprise, de flux, de débit, de compression et de découverte.
-section: CyPSend
-parent: overview
-order: 40
-sourceRevision: 1
+section: Guides pratiques
+order: 60
+previous: troubleshooting#choose
+next: reference#manager
+kind: guide
+sourceRevision: 2
 ---
 
 ## Valeurs du gestionnaire {#defaults}

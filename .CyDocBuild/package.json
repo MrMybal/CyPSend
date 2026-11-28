@@ -5,10 +5,11 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "cydoc build cydoc.config.json",
-    "check": "cydoc check cydoc.config.json"
+    "build": "node build.mjs",
+    "check": "node build.mjs && node check-export.mjs"
   },
   "devDependencies": {
-    "cydoc": "file:vendor/cydoc-0.1.0-6ddf9a5.tgz"
+    "cydoc": "file:vendor/cydoc-0.2.0-9837f81.tgz",
+    "happy-dom": "21.0.4"
   }
 }

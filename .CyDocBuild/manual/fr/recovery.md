@@ -2,10 +2,13 @@
 id: recovery
 title: Reprendre et gérer les erreurs
 description: Interpréter les états finaux, récupérer les partiels et réconcilier une confirmation manquante.
-section: CyPSend
+section: Guides pratiques
 parent: transfers
-order: 30
-sourceRevision: 1
+order: 40
+previous: transfers#progress
+next: troubleshooting#choose
+kind: guide
+sourceRevision: 2
 ---
 
 ## Confirmation finale {#confirmation}
@@ -36,6 +39,8 @@ Les échecs conservent les fichiers partiels. L’annulation locale ou distante 
 Consultez `error()` et `errorMessage()` une fois la session terminée. `NoHasher` signale une configuration incomplète ; `SourceNotFound` et `SourceChanged` concernent les sources de l’émetteur. `IoError` et `InsufficientSpace` concernent le stockage. `IntegrityError` indique des échecs répétés de vérification des blocs ou de vérification finale d’un fichier. `ProtocolError` signale des messages malformés ; `RemoteError` contient le détail de l’échec du pair.
 
 `offerTimeout` limite l’attente d’une offre sans réponse ; zéro attend indéfiniment. `ShuttingDown` indique l’arrêt du gestionnaire. L’annulation, le refus, les erreurs d’intégrité et les erreurs distantes gardent leur sens propre même si l’émetteur a déjà transmis tous les octets.
+
+Pour suivre un diagnostic par symptôme et reconnaître une reprise réussie, consultez [Diagnostiquer un problème de transfert](doc:troubleshooting#choose).
 
 ## Confiance et sûreté de destination {#safety}
 

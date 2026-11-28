@@ -2,10 +2,12 @@
 id: configuration
 title: Configuration and modules
 description: Choose integrity, resume, stream, bandwidth, compression and discovery settings.
-section: CyPSend
-parent: overview
-order: 40
-revision: 1
+section: Workflows
+order: 60
+previous: troubleshooting#choose
+next: reference#manager
+kind: guide
+revision: 2
 ---
 
 ## Manager defaults {#defaults}

@@ -2,10 +2,13 @@
 id: recovery
 title: Resume and handle errors
 description: Interpret final states, recover partial files and reconcile a missing confirmation.
-section: CyPSend
+section: Workflows
 parent: transfers
-order: 30
-revision: 1
+order: 40
+previous: transfers#progress
+next: troubleshooting#choose
+kind: guide
+revision: 2
 ---
 
 ## Final confirmation {#confirmation}
@@ -36,6 +39,8 @@ Failures preserve partial files. Local or remote cancellation removes them by de
 Read `error()` and `errorMessage()` once the session is final. `NoHasher` is a configuration issue; `SourceNotFound` and `SourceChanged` concern sender inputs. `IoError` and `InsufficientSpace` concern storage. `IntegrityError` means repeated block verification or final file verification failed. `ProtocolError` indicates malformed peer messages; `RemoteError` contains the peer's failure detail.
 
 `offerTimeout` limits how long an unanswered offer waits; zero waits indefinitely. `ShuttingDown` indicates manager shutdown. Cancellation, rejection, integrity failures and remote errors retain their own meaning even when the sender has already transmitted all bytes.
+
+For a symptom-led sequence of checks and a recognizable recovery result, use [Diagnose a transfer problem](doc:troubleshooting#choose).
 
 ## Trust and destination safety {#safety}
 
